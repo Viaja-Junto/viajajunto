@@ -8,6 +8,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT/scripts/lib.sh"
 
+# Nome próprio para o projeto do Docker: o volume do banco não se mistura com o de outro
+# compose chamado "viajajunto" na mesma máquina. (O modo MiniStack usa o nome original, porque
+# o deploy dos colegas depende da rede viajajunto_default.)
+export COMPOSE_PROJECT_NAME="${COMPOSE_PROJECT_NAME:-viajajunto-local}"
+
 COMPOSE=(docker compose
   -f "$ROOT/back/docker-compose.yml"
   -f "$ROOT/back/docker-compose.demo.yml"
