@@ -1,0 +1,10 @@
+# Troca o seed do compose de demonstração do back (back/docker-compose.demo.yml) pelo nosso:
+# os dados de demonstração (data.sql) e as fotos (fotos/), enviadas ao bucket S3 do MiniStack.
+#
+# Usado por scripts/local.sh junto com os arquivos do back. Os caminhos são relativos a back/,
+# a pasta do primeiro arquivo do compose.
+services:
+  seed:
+    command: node /seed/load.mjs
+    volumes:
+      - ../seed:/seed:ro

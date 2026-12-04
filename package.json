@@ -1,0 +1,13 @@
+{
+  "name": "viajajunto",
+  "private": true,
+  "description": "Monorepo do ViajaJunto: o front (front/) e o back dos colegas (back/), com os dados de demonstração (seed/).",
+  "scripts": {
+    "local": "bash scripts/local.sh",
+    "local:down": "bash scripts/local.sh down",
+    "local:reset": "bash scripts/local.sh reset",
+    "ministack": "bash scripts/ministack.sh",
+    "ministack:down": "bash scripts/ministack.sh down",
+    "login": "node scripts/login.mjs"
+  }
+}
