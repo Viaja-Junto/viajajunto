@@ -10,8 +10,8 @@ import { createHmac } from 'node:crypto';
 /** A conta dona das viagens de demonstração (seed/data.sql). */
 const DEMO_USER = { id: 'cd0c2004-48e5-400c-8f6b-73126ea4760d', email: 'demo@viajajunto.dev' };
 const DEFAULT_SECRET = 'viajajunto-demo-jwt-secret-not-for-production-use';
-/** Validade do token: 30 dias (os scripts geram outro a cada subida). */
-const EXPIRES_IN = 30 * 86400;
+/** Validade do token: 7 dias (os scripts geram outro a cada subida). */
+const EXPIRES_IN = 7 * 86400;
 
 const secret = process.env.JWT_SECRET || DEFAULT_SECRET;
 const front = (process.env.FRONT_URL || 'http://localhost:5173').replace(/\/+$/, '');
