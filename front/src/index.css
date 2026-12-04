@@ -1,0 +1,30 @@
+/* Ordem importa: tokens.css traz o @import da fonte Onest, que precisa vir antes de tudo. */
+@import './styles/tokens.css';
+@import './styles/fonts.css';
+@import 'tailwindcss';
+@import './styles/theme.css';
+@import './styles/utilities.css';
+
+@layer base {
+  /*
+   * Reserva o espaço da barra de rolagem: quando o conteúdo fica mais baixo que a tela (um skeleton
+   * curto, um filtro sem resultado), a barra some e a página não "anda" para o lado.
+   */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font: var(--vj-body);
+    background-color: var(--vj-surface);
+    color: var(--vj-on-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--vj-focus-ring);
+  }
+}

@@ -1,0 +1,18 @@
+/*
+ * Fonte de reserva com as medidas da Onest (valores do capsize, @capsizecss/metrics).
+ * Enquanto a Onest baixa (font-display: swap), o texto aparece em Arial ajustada para ocupar
+ * a mesma largura e altura. Assim a troca de fonte não muda quebra de linha nem o layout.
+ * O tokens.css é cópia do DS e não é editado: aqui só sobrescrevemos o --vj-font do app.
+ */
+@font-face {
+  font-family: 'Onest Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 92.2019%;
+  descent-override: 28.9913%;
+  line-gap-override: 0%;
+  size-adjust: 105.2039%;
+}
+
+:root {
+  --vj-font: 'Onest', 'Onest Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}

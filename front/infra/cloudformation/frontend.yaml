@@ -1,0 +1,140 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  ViajaJunto - front (SPA estática): bucket S3 com o build e CloudFront na frente,
+  com a volta para o index.html nas rotas do React Router e os cabeçalhos de segurança.
+  Roda na AWS de verdade (Target=aws) ou no MiniStack (Target=ministack, padrão).
+
+Parameters:
+  Target:
+    Type: String
+    AllowedValues: [ministack, aws]
+    Default: ministack
+    Description: >-
+      ministack: a origem do CloudFront é o próprio MiniStack (o endereço do bucket na AWS não
+      existe no emulador) e aceita HTTP. aws: origem S3 privada com OAC e só HTTPS.
+  EmulatorOriginPort:
+    Type: Number
+    Default: 4566
+    Description: Porta do MiniStack vista de dentro do container (só no Target=ministack).
+
+Conditions:
+  IsAws: !Equals [!Ref Target, aws]
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'viajajunto-front-${AWS::AccountId}'
+      # Privado: só o CloudFront lê (OAC). O navegador nunca fala direto com o bucket.
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: project
+          Value: viajajunto
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Condition: IsAws
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub 'viajajunto-front-${AWS::AccountId}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Os mesmos cabeçalhos do vercel.json.
+  SecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: viajajunto-front-security
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+        CustomHeadersConfig:
+          Items:
+            - Header: Permissions-Policy
+              Value: camera=(), microphone=()
+              Override: true
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: ViajaJunto front
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: site
+            DomainName: !If [IsAws, !GetAtt SiteBucket.RegionalDomainName, localhost]
+            OriginPath: !If [IsAws, !Ref 'AWS::NoValue', !Sub '/${SiteBucket}']
+            OriginAccessControlId: !If [IsAws, !GetAtt OriginAccessControl.Id, !Ref 'AWS::NoValue']
+            S3OriginConfig: !If [IsAws, { OriginAccessIdentity: '' }, !Ref 'AWS::NoValue']
+            CustomOriginConfig: !If
+              - IsAws
+              - !Ref 'AWS::NoValue'
+              - HTTPPort: !Ref EmulatorOriginPort
+                OriginProtocolPolicy: http-only
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: !If [IsAws, redirect-to-https, allow-all]
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          # O cache segue o Cache-Control de cada arquivo (gravado no deploy):
+          # assets/ por 1 ano (o nome muda a cada build) e index.html sem cache.
+          ForwardedValues:
+            QueryString: false
+          MinTTL: 0
+          DefaultTTL: 0
+          MaxTTL: 31536000
+          ResponseHeadersPolicyId: !Ref SecurityHeaders
+        # Rotas do React Router (/viagens/123) não existem no bucket: entregam o index.html.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+      Tags:
+        - Key: project
+          Value: viajajunto
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Condition: IsAws
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: CloudFrontReadsSite
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+Outputs:
+  BucketName:
+    Value: !Ref SiteBucket
+  DistributionId:
+    Value: !Ref Distribution
+  DistributionDomain:
+    Value: !GetAtt Distribution.DomainName

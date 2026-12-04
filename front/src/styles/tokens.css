@@ -1,0 +1,89 @@
+/* Cópia de viajajunto-design/tokens/tokens.css. Não edite os valores aqui. */
+/* ViajaJunto — tokens
+ * Gerados a partir do DESIGN.md (fonte da verdade). Edite lá primeiro e rode o lint.
+ * Destino no front: ViajaJunto-Front/src/styles/tokens.css
+ */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Tinta e superfícies */
+  --vj-ink: #16181d;
+  --vj-ink-hover: #2a2d34;
+  --vj-on-ink: #ffffff;
+  --vj-surface: #f4f4f2;
+  --vj-surface-raised: #ffffff;
+  --vj-surface-sunken: #ebebe8;
+  --vj-on-surface: #16181d;
+  --vj-on-surface-muted: #5f636b;
+  --vj-outline: #e3e3df;
+  --vj-outline-strong: #b9bcc2;
+
+  /* Destaque: pôr do sol no Guaíba */
+  --vj-accent: #ff5b1f;
+  --vj-accent-strong: #c2410c;
+  --vj-accent-container: #fff0e8;
+  --vj-on-accent-container: #9a3412;
+
+  /* Estados de dinheiro */
+  --vj-positive: #0f7342;
+  --vj-positive-container: #e6f4ec;
+  --vj-negative: #c8281b;
+  --vj-negative-container: #fdecea;
+
+  /* Tipografia: Onest */
+  --vj-font: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --vj-display: 600 3.5rem/1.02 var(--vj-font);
+  --vj-headline-lg: 600 2rem/1.1 var(--vj-font);
+  --vj-headline-md: 600 1.375rem/1.2 var(--vj-font);
+  --vj-title: 600 1rem/1.35 var(--vj-font);
+  --vj-body-lg: 400 1.0625rem/1.55 var(--vj-font);
+  --vj-body: 400 0.9375rem/1.5 var(--vj-font);
+  --vj-body-sm: 400 0.8125rem/1.45 var(--vj-font);
+  --vj-label: 500 0.875rem/1.2 var(--vj-font);
+  --vj-label-sm: 500 0.75rem/1.2 var(--vj-font);
+  --vj-number-lg: 600 1.75rem/1.1 var(--vj-font);
+  --vj-number: 500 0.9375rem/1.3 var(--vj-font);
+  --vj-tracking-tight: -0.035em;
+  --vj-tracking-snug: -0.02em;
+
+  /* Raios */
+  --vj-rounded-sm: 10px;
+  --vj-rounded-md: 16px;
+  --vj-rounded-lg: 24px;
+  --vj-rounded-xl: 28px;
+  --vj-rounded-full: 9999px;
+
+  /* Espaço (base 4px) */
+  --vj-space-xs: 4px;
+  --vj-space-sm: 8px;
+  --vj-space-md: 16px;
+  --vj-space-lg: 24px;
+  --vj-space-xl: 32px;
+  --vj-space-2xl: 48px;
+  --vj-space-3xl: 80px;
+  --vj-gutter: 24px;
+  --vj-margin: 40px;
+  --vj-margin-mobile: 16px;
+  --vj-content-max: 1200px;
+
+  /* Elevação */
+  --vj-shadow-card: 0 1px 2px rgba(22, 24, 29, 0.04), 0 1px 1px rgba(22, 24, 29, 0.03);
+  --vj-shadow-hover: 0 12px 32px -12px rgba(22, 24, 29, 0.18);
+  --vj-shadow-float: 0 16px 40px -12px rgba(22, 24, 29, 0.22), 0 2px 6px rgba(22, 24, 29, 0.06);
+  --vj-scrim: rgba(22, 24, 29, 0.4);
+
+  --vj-focus-ring: 0 0 0 2px var(--vj-surface-raised), 0 0 0 4px var(--vj-accent);
+
+  --vj-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --vj-duration-fast: 140ms;
+  --vj-duration: 240ms;
+  --vj-duration-route: 1200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vj-duration-fast: 0ms;
+    --vj-duration: 0ms;
+    --vj-duration-route: 0ms;
+  }
+}

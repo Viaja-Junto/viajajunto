@@ -1,0 +1,106 @@
+/*
+ * Atalhos do front sobre os tokens do DS. Não define valores novos: só expõe as variáveis --vj-*
+ * como classes do Tailwind, porque o theme.css não traz altura de linha nem sombras.
+ *
+ * Tipografia: use type-* (fonte, tamanho, peso, altura de linha e espaçamento do DESIGN.md).
+ * Sombras: shadow-card, shadow-hover e shadow-float.
+ */
+
+@theme {
+  --shadow-card: var(--vj-shadow-card);
+  --shadow-hover: var(--vj-shadow-hover);
+  --shadow-float: var(--vj-shadow-float);
+  --ease-vj: var(--vj-ease);
+}
+
+@utility type-display {
+  font: var(--vj-display);
+  letter-spacing: var(--vj-tracking-tight);
+}
+
+@utility type-headline-lg {
+  font: var(--vj-headline-lg);
+  letter-spacing: var(--vj-tracking-snug);
+}
+
+@utility type-headline-md {
+  font: var(--vj-headline-md);
+  letter-spacing: var(--vj-tracking-snug);
+}
+
+@utility type-title {
+  font: var(--vj-title);
+}
+
+@utility type-body-lg {
+  font: var(--vj-body-lg);
+}
+
+@utility type-body {
+  font: var(--vj-body);
+}
+
+@utility type-body-sm {
+  font: var(--vj-body-sm);
+}
+
+@utility type-label {
+  font: var(--vj-label);
+}
+
+@utility type-label-sm {
+  font: var(--vj-label-sm);
+}
+
+@utility type-number-lg {
+  font: var(--vj-number-lg);
+  letter-spacing: var(--vj-tracking-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-number {
+  font: var(--vj-number);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton: uma faixa clara atravessa o bloco, como luz passando. Some com prefers-reduced-motion. */
+@theme {
+  --animate-shimmer: shimmer 1.6s var(--vj-ease) infinite;
+
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+}
+
+/*
+ * Skeleton entra com um fade depois de um instante: se os dados chegam rápido, ele nem pisca, e a
+ * troca para o conteúdo (ou para o vazio) não dá um tranco.
+ */
+@theme {
+  --animate-skeleton-in: skeleton-in var(--vj-duration) ease-out 120ms backwards;
+
+  @keyframes skeleton-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Barra de navegação (NavigationProgress): um terço da largura cruzando a tela. */
+@theme {
+  --animate-progress: progress 1.2s var(--vj-ease) infinite;
+
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+}
