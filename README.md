@@ -99,7 +99,7 @@ Uma conta nova do Google começa vazia. Para ela participar de uma viagem do see
 
 ## Dados de demonstração
 
-- **Catálogo:** 64 destinos e 930 atividades (passeios, comida e hospedagem), com fotos nos destinos e nos passeios.
+- **Catálogo:** 64 destinos e 930 atividades (passeios, comida e hospedagem), todos com foto. Os restaurantes e as hospedagens são fictícios e usam fotos ilustrativas do mesmo tipo de lugar.
 - **Viagens da conta de demonstração:** concluídas (Lisboa e Porto, Carnaval no Rio), confirmada (Eurotrip 2027) e em planejamento (Férias no Sul, Role na Europa, Japão na primavera). Elas têm paradas, atividades, orçamento, despesas divididas, pessoas com papéis diferentes e notificações.
 - **Outras pessoas:** Ana Souza, Bruno Lima, Carla Mendes, Diego Rocha, Gabriela Torres e Rafael Costa, todas fictícias, com e-mails `@viajajunto.dev`.
 - **Avaliações** de destinos e de atividades, que formam as notas médias do catálogo.

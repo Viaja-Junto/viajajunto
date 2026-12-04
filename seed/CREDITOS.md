@@ -424,3 +424,74 @@ As fotos do catálogo vêm do [Wikimedia Commons](https://commons.wikimedia.org)
 | Xochimilco | Esparta Palma | CC BY 2.0 | [página](https://commons.wikimedia.org/wiki/File:Xochimilco_Dolls%27_Island.jpg) |
 | Zócalo | Gobierno CDMX | CC0 | [página](https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A4913_(25514321687)_(cropped).jpg) |
 | Zona Hoteleira de Cancún | No machine-readable author provided. Kushboy assumed (based on copyright claims) | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Cozumel_Beach.jpg) |
+
+## Fotos ilustrativas
+
+Os restaurantes e as hospedagens do seed são fictícios, então recebem fotos ilustrativas do mesmo tipo de lugar (`fotos/generic/`). Elas não mostram o lugar de verdade.
+
+### Comida (restaurantes, cafés e bares)
+
+| Arquivo | Autor | Licença | Original |
+| --- | --- | --- | --- |
+| generic/food/01.jpg | PPR 19 | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:The_Peninsula_Paris%27_Chinese_restaurant_LiLi,_12_August_2014.jpg) |
+| generic/food/02.jpg | Keizers | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Caesar%27s_restaurant_interior_2019.jpg) |
+| generic/food/03.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | [página](https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg) |
+| generic/food/04.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/food/05.jpg | Bjankuloski06 | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Restaurant_interior,_The_Riverhead.jpg) |
+| generic/food/06.jpg | Ввласенко | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Interior_of_Helsinki_Airport_Vantaa.jpg) |
+| generic/food/07.jpg | Bob Harvey | CC BY-SA 2.0 | [página](https://commons.wikimedia.org/wiki/File:Cafe_Interior_-_geograph.org.uk_-_4801988.jpg) |
+| generic/food/08.jpg | Bob Harvey | CC BY-SA 2.0 | [página](https://commons.wikimedia.org/wiki/File:Cafe_interior_-_geograph.org.uk_-_4801991.jpg) |
+| generic/food/09.jpg | Andy Li | CC0 | [página](https://commons.wikimedia.org/wiki/File:Interior_of_Floral_Cafe_2026-02-25.jpg) |
+| generic/food/10.jpg | Kgbo | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Interior_of_Bistro_C,_Hastings_Street,_Noosa_Heads,_Queensland.jpg) |
+| generic/food/11.jpg | Ralff Nestor Nacor | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Bistro_Remedios_Interior,_May_2025_(2).jpg) |
+| generic/food/12.jpg | Ralff Nestor Nacor | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Bistro_Remedios_Interior,_May_2025_(4).jpg) |
+| generic/food/13.jpg | Michael D Beckwith | CC0 | [página](https://commons.wikimedia.org/wiki/File:The_Athenaeum_Dining_Room.jpg) |
+| generic/food/14.jpg | LN9267 | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:The_Dining_Room_(Maritime_Square)_food_17-12-2021(1).jpg) |
+| generic/food/15.jpg | LN9267 | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:The_Dining_Room_(Maritime_Square)_food_17-12-2021(2).jpg) |
+| generic/food/16.jpg | Harrison Keely | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:The_interior_dining_room_of_a_Red_Lobster_restaurant_in_Knoxville,_Tennessee_08.jpg) |
+| generic/food/17.jpg | Yann Forget | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Coffee_shop_in_G%C3%B6teborg_railway_station,_Sweden_.jpg) |
+| generic/food/18.jpg | Takeaway | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:2019_02_Awesome_Coffee_Shop_in_Korat.jpg) |
+| generic/food/19.jpg | Downtowngal | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Interior_Johnie%27s_Coffee_Shop_2021.jpg) |
+| generic/food/20.jpg | Michael Garlick | CC BY-SA 2.0 | [página](https://commons.wikimedia.org/wiki/File:Newark-on-Trent,_Interior_of_%27Cherizena_Coffee_Shop%27,_23-24_Stodman_Street_-_geograph.org.uk_-_7846323.jpg) |
+| generic/food/21.jpg | BeeCeeMayfair | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Langan%27s_Brasserie_Mayfair_London_Interior_November_2012.jpg) |
+| generic/food/22.jpg | HeinekenFrance | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Brasserie_de_Schiltigheim.jpg) |
+| generic/food/23.jpg | Guerinf | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Brasserie_des_Brotteaux_(5).jpg) |
+| generic/food/24.jpg | Autor não informado | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Castel_del_Piano-Cucina_con_forno_a_legna.jpg) |
+| generic/food/25.jpg | Kgbo | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Trattoria_Da_Antonio,_Warsaw_Ochota_03.jpg) |
+| generic/food/26.jpg | Kgbo | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Trattoria_Da_Antonio,_Warsaw_Ochota_01.jpg) |
+| generic/food/27.jpg | Paul Gillett | CC BY-SA 2.0 | [página](https://commons.wikimedia.org/wiki/File:Outdoor_Terrace_Heaters,_Ohso_Social_-_geograph.org.uk_-_3776139.jpg) |
+| generic/food/28.jpg | Jules Verne Times Two | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Outdoor_terrace_of_the_Saint_Stefanos_Cafe_Snack_Bar_%26_Grill,_Agios_Stefanos,_Mykonos,_Greece_julesvernex2.jpg) |
+| generic/food/29.jpg | Smuzcafe | CC0 | [página](https://commons.wikimedia.org/wiki/File:Smuz_Cafe_outdoor_terrace_with_guests_Budapest.jpg) |
+| generic/food/30.jpg | Aethonatic | CC0 | [página](https://commons.wikimedia.org/wiki/File:Terrace_Caf%C3%A9_outdoor_seating_-_11_October_2026.jpg) |
+
+### Hospedagem (quartos, saguões e fachadas)
+
+| Arquivo | Autor | Licença | Original |
+| --- | --- | --- | --- |
+| generic/lodging/01.jpg | JIP | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Hotel_room_interior_at_hotel_Radisson_Blu_Oulu.jpg) |
+| generic/lodging/02.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg) |
+| generic/lodging/03.jpg | Yelderberry (talk) | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Hotel_Room_Interior_2026-10-13_1.jpeg) |
+| generic/lodging/04.jpg | Yelderberry (talk) | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Hotel_Room_Interior_2026-10-13_2.jpg) |
+| generic/lodging/05.jpg | Mtaylor848 | CC BY-SA 3.0 | [página](https://commons.wikimedia.org/wiki/File:Midland_Hotel,_Bradford.jpg) |
+| generic/lodging/06.jpg | Tim Green from Bradford | CC BY 2.0 | [página](https://commons.wikimedia.org/wiki/File:Midland_Hotel_west,_Manchester.jpg) |
+| generic/lodging/07.jpg | Anthony O'Neil | CC BY-SA 2.0 | [página](https://commons.wikimedia.org/wiki/File:Bedroom,_Bear_Hotel_(geograph_4847914).jpg) |
+| generic/lodging/08.jpg | Tim Green | CC BY 2.0 | [página](https://commons.wikimedia.org/wiki/File:Midland_Hotel_Flickr_2_April_2022.jpg) |
+| generic/lodging/09.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/10.jpg | Yourusernamewillbepublic2 | CC0 | [página](https://commons.wikimedia.org/wiki/File:View_from_hotel_bedroom_window_overlooking_frayed_bed.jpg) |
+| generic/lodging/11.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg) |
+| generic/lodging/12.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Reception_lounge_at_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/13.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Entrance_lobby_of_Amantaka_luxury_Resort_%26_Hotel_at_blue_hour_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/14.jpg | Kenneth C. Zirkel | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Lobby_of_The_Clyde_Hotel,_Albuquerque.jpg) |
+| generic/lodging/15.jpg | Jaka Lushna | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Lushna_Boutique_Cabin_hotel_Room_Oliverea_Valley,_NY.jpg) |
+| generic/lodging/16.jpg | Dale Cruse - 10M views from San Francisco, CA, USA | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Tropical_Noir_Chic_Boutique_Hotel_Room_in_Lisbon_(54940806211).jpg) |
+| generic/lodging/17.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Bathroom_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/18.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/19.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Bathtub_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/20.jpg | Basile Morin | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Interior_of_the_library_at_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg) |
+| generic/lodging/21.jpg | Sanjaynegi | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:SRMPS_-_Hostel_Room.jpg) |
+| generic/lodging/22.jpg | Loveallwiki | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:Hostel_and_Dormitories_Pisanhari_ki_Marhia.jpg) |
+| generic/lodging/23.jpg | Sgroey | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Hostel_6-bed_dorm_room,_Kuching,_Malaysia.jpg) |
+| generic/lodging/24.jpg | itravelNZ® - New Zealand in your pocket™ | CC BY 2.0 | [página](https://commons.wikimedia.org/wiki/File:Auckland_City_-_7911092658.jpg) |
+| generic/lodging/25.jpg | Didier Descouens | CC BY-SA 4.0 | [página](https://commons.wikimedia.org/wiki/File:(Venice)_Hotel_Principe_-_Facade_on_Grand_Canal.jpg) |
+| generic/lodging/26.jpg | Юрий Д.К. | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Facade_2024-5.jpg) |
+| generic/lodging/27.jpg | Юрий Д.К. | CC BY 4.0 | [página](https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Moscow_-_Facade_details_-_2025_8.jpg) |
