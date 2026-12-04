@@ -3,6 +3,7 @@ import AuthCard from '@/components/AuthCard';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { env } from '@/constants/env';
 import { REDIRECT_PARAM, ROUTES } from '@/constants/routes';
+import DemoSignInButton from '@/pages/Login/components/DemoSignInButton';
 import { pageTitle } from '@/utils/pageTitle';
 import { getSafeRedirect } from '@/utils/redirect';
 
@@ -25,13 +26,15 @@ function Login() {
       }
     >
       <title>{pageTitle('Entrar')}</title>
-      {env.VITE_GOOGLE_AUTH_ENABLED ? (
-        <GoogleSignInButton />
-      ) : (
-        <p className="m-0 text-on-surface-muted type-body">
-          O login com Google ainda não está ligado neste ambiente.
-        </p>
-      )}
+      <div className="flex flex-col gap-sm">
+        <DemoSignInButton />
+        {env.VITE_GOOGLE_AUTH_ENABLED && <GoogleSignInButton />}
+        {!env.VITE_GOOGLE_AUTH_ENABLED && !env.VITE_DEMO_TOKEN && (
+          <p className="m-0 text-on-surface-muted type-body">
+            O login com Google ainda não está ligado neste ambiente.
+          </p>
+        )}
+      </div>
     </AuthCard>
   );
 }

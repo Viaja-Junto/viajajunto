@@ -19,6 +19,7 @@ function renderLogin(route = '/entrar') {
         <Route path="/entrar" element={<Login />} />
       </Route>
       <Route path="/" element={<p>Home</p>} />
+      <Route path="/auth/callback" element={<p>Retorno do login</p>} />
     </Routes>,
     { route }
   );
@@ -26,6 +27,7 @@ function renderLogin(route = '/entrar') {
 
 afterEach(() => {
   env.VITE_GOOGLE_AUTH_ENABLED = false;
+  env.VITE_DEMO_TOKEN = undefined;
 });
 
 describe('Login', () => {
@@ -61,6 +63,17 @@ describe('Login', () => {
       screen.getByText('O login com Google ainda não está ligado neste ambiente.')
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Continuar com Google' })).not.toBeInTheDocument();
+  });
+
+  it('entra na conta de demonstração quando o ambiente tem o token', async () => {
+    env.VITE_DEMO_TOKEN = 'token-da-demo';
+    renderLogin();
+
+    expect(
+      screen.queryByText('O login com Google ainda não está ligado neste ambiente.')
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar na conta de demonstração' }));
+    expect(await screen.findByText('Retorno do login')).toBeInTheDocument();
   });
 
   it('tem "Voltar" para sair do login sem entrar', async () => {

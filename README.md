@@ -4,12 +4,12 @@ App para planejar viagens em grupo: roteiro com paradas e atividades, orçamento
 
 Este repositório junta as duas partes do projeto:
 
-| Pasta      | O que é                                                                                                                | Origem                                                                            |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `front/`   | O front, feito pelo nosso grupo (React, Vite e TypeScript)                                                             | [Viaja-Junto/ViajaJunto-Front](https://github.com/Viaja-Junto/ViajaJunto-Front)   |
-| `back/`    | A API que o front consome, feita por outro grupo (NestJS, Prisma e PostgreSQL). **Sem nenhuma alteração no código.**   | [ViajaJunto/viaja-junto.server](https://github.com/ViajaJunto/viaja-junto.server) |
-| `seed/`    | Os dados de demonstração (viagens, pessoas, avaliações e catálogo) e as 413 fotos do catálogo, enviadas ao bucket S3   | este repositório                                                                  |
-| `scripts/` | Os comandos que sobem tudo                                                                                             | este repositório                                                                  |
+| Pasta      | O que é                                                                                                              | Origem                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `front/`   | O front, feito pelo nosso grupo (React, Vite e TypeScript)                                                           | [Viaja-Junto/ViajaJunto-Front](https://github.com/Viaja-Junto/ViajaJunto-Front)   |
+| `back/`    | A API que o front consome, feita por outro grupo (NestJS, Prisma e PostgreSQL). **Sem nenhuma alteração no código.** | [ViajaJunto/viaja-junto.server](https://github.com/ViajaJunto/viaja-junto.server) |
+| `seed/`    | Os dados de demonstração (viagens, pessoas, avaliações e catálogo) e as 413 fotos do catálogo, enviadas ao bucket S3 | este repositório                                                                  |
+| `scripts/` | Os comandos que sobem tudo                                                                                           | este repositório                                                                  |
 
 O `front/` e o `back/` entraram com o histórico de commits de cada repositório.
 
@@ -48,14 +48,14 @@ npm run ministack
 
 Sobe tudo no **MiniStack**, um emulador da AWS em Docker:
 
-| Parte | Serviços                | O que faz                                                                                              |
-| ----- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| Front | **S3** + **CloudFront** | O build do front fica num bucket, e o CloudFront entrega o site, com cache e cabeçalhos de segurança   |
-| Back  | **RDS** (PostgreSQL)    | O banco da API                                                                                         |
-|       | **ECR** + **ECS**       | A imagem Docker da API fica no ECR, e o ECS roda a API a partir dela, na porta 3000                    |
-|       | **Secrets Manager**     | Os segredos da API (banco, Google e JWT), injetados pelo ECS                                           |
-|       | **S3**                  | O bucket público das fotos do catálogo                                                                 |
-| Tudo  | **CloudFormation**      | A infraestrutura descrita como código (`front/infra/cloudformation/` e `back/infra/cloudformation/`)   |
+| Parte | Serviços                | O que faz                                                                                            |
+| ----- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| Front | **S3** + **CloudFront** | O build do front fica num bucket, e o CloudFront entrega o site, com cache e cabeçalhos de segurança |
+| Back  | **RDS** (PostgreSQL)    | O banco da API                                                                                       |
+|       | **ECR** + **ECS**       | A imagem Docker da API fica no ECR, e o ECS roda a API a partir dela, na porta 3000                  |
+|       | **Secrets Manager**     | Os segredos da API (banco, Google e JWT), injetados pelo ECS                                         |
+|       | **S3**                  | O bucket público das fotos do catálogo                                                               |
+| Tudo  | **CloudFormation**      | A infraestrutura descrita como código (`front/infra/cloudformation/` e `back/infra/cloudformation/`) |
 
 No fim, o comando imprime o endereço do site, no formato `http://<id>.cloudfront.localhost:4566`. Abra no **Chrome**, que resolve qualquer `*.localhost` para o próprio computador.
 
@@ -69,7 +69,15 @@ Os dois modos usam os mesmos nomes de containers. Use um de cada vez: rode `npm 
 
 ## Entrar no app
 
-O back só tem login com Google. Para não depender disso, os comandos imprimem um **link que entra direto na conta de demonstração**, a dona das viagens do seed. O link vale por um dia. Para gerar outro:
+O back só tem login com Google. Para não depender disso, os dois modos preparam a **conta de demonstração**, a dona das viagens do seed:
+
+1. Abra o site (http://localhost:5173 no modo local, ou o endereço do CloudFront no modo MiniStack).
+2. Clique em **Entrar**, no canto de cima.
+3. Clique em **Entrar na conta de demonstração**.
+
+Não precisa de senha, de Google nem de copiar link. Sair da conta de demonstração não a bloqueia: dá para entrar de novo pelo mesmo botão.
+
+Os comandos também imprimem um link que entra direto. Para gerar outro:
 
 ```bash
 npm run login                                                    # modo local
@@ -87,7 +95,7 @@ FRONT_URL=http://<id>.cloudfront.localhost:4566 npm run login    # modo MiniStac
    ```
 4. Rode o modo de novo. O botão "Continuar com Google" passa a aparecer.
 
-Uma conta nova do Google começa vazia. Para ver as viagens do seed, use o link da conta de demonstração.
+Uma conta nova do Google começa vazia. Para ela participar de uma viagem do seed: entre na conta de demonstração, copie o código de convite de uma viagem (aba Pessoas), saia, entre com o Google e use **Entrar com código** em Viagens.
 
 ## Dados de demonstração
 
@@ -108,9 +116,9 @@ As fotos vêm do Wikimedia Commons, e cada uma tem autor e licença listados em 
 
 ## Problemas comuns
 
-| Sintoma                                            | O que fazer                                                                                                     |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `port is already allocated`                        | Alguma das portas 3000, 4566 ou 5173 está em uso. Pare o outro programa ou o outro modo (`local:down` ou `ministack:down`). |
-| O app abre, mas sem dados                          | Entre pelo link da conta de demonstração (`npm run login`).                                                     |
-| As fotos somem depois de reiniciar o Docker        | O MiniStack perdeu o bucket. Rode o modo de novo.                                                               |
-| O site `*.cloudfront.localhost` não abre           | Use o Chrome (outros navegadores podem não resolver `*.localhost`).                                             |
+| Sintoma                                     | O que fazer                                                                                                                 |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `port is already allocated`                 | Alguma das portas 3000, 4566 ou 5173 está em uso. Pare o outro programa ou o outro modo (`local:down` ou `ministack:down`). |
+| O app abre, mas sem dados                   | Entre na conta de demonstração: **Entrar** → **Entrar na conta de demonstração**.                                           |
+| As fotos somem depois de reiniciar o Docker | O MiniStack perdeu o bucket. Rode o modo de novo.                                                                           |
+| O site `*.cloudfront.localhost` não abre    | Use o Chrome (outros navegadores podem não resolver `*.localhost`).                                                         |

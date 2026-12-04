@@ -2,13 +2,14 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw/http';
 import { Route, Routes } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import TopBar from '@/components/TopBar';
+import { env } from '@/constants/env';
 import { useSessionStore } from '@/stores/useSessionStore';
 import { buildCurrentUser } from '@/test/fixtures';
 import { renderWithProviders } from '@/test/render';
 import { apiUrl, server } from '@/test/server';
-import { startSession } from '@/test/session';
+import { startSession, TEST_TOKEN } from '@/test/session';
 
 function useCurrentUserHandler() {
   server.use(http.get(apiUrl('/auth/me'), () => HttpResponse.json(buildCurrentUser())));
@@ -27,6 +28,10 @@ function renderTopBar(route = '/') {
     { route }
   );
 }
+
+afterEach(() => {
+  env.VITE_DEMO_TOKEN = undefined;
+});
 
 describe('TopBar', () => {
   it('mostra "Entrar" para visitante', () => {
@@ -101,6 +106,20 @@ describe('TopBar', () => {
     await waitFor(() => expect(useSessionStore.getState().accessToken).toBeNull());
     expect(await screen.findByText('Home')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Entrar' })).toBeInTheDocument();
+  });
+
+  it('na conta de demonstração, sai sem revogar o token na API', async () => {
+    env.VITE_DEMO_TOKEN = TEST_TOKEN;
+    startSession();
+    useCurrentUserHandler();
+    // Sem handler de /auth/logout: se a API fosse chamada, o teste quebraria.
+    renderTopBar('/outra');
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Conta de Ana Souza' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Sair' }));
+
+    await waitFor(() => expect(useSessionStore.getState().accessToken).toBeNull());
+    expect(await screen.findByText('Home')).toBeInTheDocument();
   });
 
   it('usa um nome genérico se /auth/me falhar', async () => {

@@ -25,6 +25,11 @@ const envSchema = z.object({
   VITE_GOOGLE_AUTH_ENABLED: z
     .stringbool({ error: 'VITE_GOOGLE_AUTH_ENABLED precisa ser true ou false' })
     .default(false),
+  /**
+   * Token da conta de demonstração, gravado pelos scripts do monorepo (`scripts/lib.sh`). Com ele,
+   * a tela de login mostra "Entrar na conta de demonstração". Fora dos ambientes de demo, vazio.
+   */
+  VITE_DEMO_TOKEN: z.string().optional(),
 });
 
 type Env = z.infer<typeof envSchema>;
@@ -34,6 +39,7 @@ function parseEnv(source: Record<string, unknown>, isProduction: boolean): Env {
   const result = envSchema.safeParse({
     VITE_API_URL: source.VITE_API_URL || (isProduction ? undefined : LOCAL_API_URL),
     VITE_GOOGLE_AUTH_ENABLED: source.VITE_GOOGLE_AUTH_ENABLED || undefined,
+    VITE_DEMO_TOKEN: source.VITE_DEMO_TOKEN || undefined,
   });
 
   if (!result.success) {

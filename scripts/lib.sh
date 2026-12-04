@@ -18,7 +18,8 @@ google_enabled() {
   [[ -n "$id" && "$id" != demo-* ]] && echo true || echo false
 }
 
-# Instala as dependências do front (uma vez) e grava front/.env.local com o endereço da API.
+# Instala as dependências do front (uma vez) e grava front/.env.local: o endereço da API, o login
+# com Google e o token da conta de demonstração.
 front_setup() {
   local api_url="$1"
   if [[ ! -d "$ROOT/front/node_modules" ]]; then
@@ -28,6 +29,8 @@ front_setup() {
 # Gerado por scripts/*.sh: o endereço da API e se o login com Google aparece.
 VITE_API_URL=$api_url
 VITE_GOOGLE_AUTH_ENABLED=$(google_enabled)
+# Mostra "Entrar na conta de demonstração" na tela de login (assinado com o JWT_SECRET da API).
+VITE_DEMO_TOKEN=$(node "$ROOT/scripts/login.mjs" --token)
 ENV
   ok "front/.env.local (login com Google: $(google_enabled))"
 }
