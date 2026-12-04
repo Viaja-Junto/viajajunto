@@ -18,6 +18,7 @@ O `front/` e o `back/` entraram com o histórico de commits de cada repositório
 - **Docker** (Docker Desktop no Mac e no Windows), aberto.
 - **Node.js 22** e npm.
 - **AWS CLI v2**, só para o modo MiniStack (`brew install awscli` no Mac). Nenhuma conta da AWS é usada.
+- **No Windows:** os comandos são scripts em bash. Rode tudo pelo **WSL** (Ubuntu), com o Docker Desktop integrado ao WSL e o Node e o AWS CLI instalados dentro dele. No Mac e no Linux, roda direto no terminal.
 
 Portas usadas: **5173** (front), **3000** (API) e **4566** (MiniStack). Elas precisam estar livres.
 
