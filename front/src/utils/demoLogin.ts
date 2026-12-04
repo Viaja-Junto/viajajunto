@@ -1,9 +1,14 @@
 import { ROUTES } from '@/constants/routes';
 
+/** O JWT usa base64url (`-` e `_`, sem `=`); o `atob` só lê base64 comum. */
+function decodeBase64Url(part: string) {
+  return atob(part.replaceAll('-', '+').replaceAll('_', '/'));
+}
+
 /** Segundos que o token ainda vale, lidos do `exp` do JWT. Token ilegível: zero. */
 function secondsLeft(token: string, now = Date.now()) {
   try {
-    const payload: unknown = JSON.parse(atob(token.split('.')[1] ?? ''));
+    const payload: unknown = JSON.parse(decodeBase64Url(token.split('.')[1] ?? ''));
     const exp =
       typeof payload === 'object' && payload !== null && 'exp' in payload ? payload.exp : 0;
     return Math.max(0, Math.floor(Number(exp) - now / 1000));
